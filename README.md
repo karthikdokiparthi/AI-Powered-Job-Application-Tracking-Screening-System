@@ -78,35 +78,44 @@ SmartHire is an intelligent recruitment automation platform that integrates **AI
 ## 🏛️ Architecture
 
 ### System Architecture Diagram
-┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
-│     Frontend    │    │       Backend    │    │     External    │
-│      (React)    │◄──►│   (Spring Boot)  │◄──►│     Services    │
-│                 │    │                  │    │                 │
-│ • Tailwind CSS  │    │ • Spring Security│    │ • OpenAI API    │
-│ • WebSocket     │    │ • JPA/Hibernate  │    │ • Judge0 API    │
-│ • STOMP Client  │    │ • WebSocket      │    │ • Email Service │
-│ • Axios HTTP    │    │ • REST API       │    │ • Cloud Storage │
-└─────────────────┘    └──────────────────┘    └─────────────────┘
-         │
-         │
-         ▼
-┌─────────────────┐
-│ Database        │
-│ (PostgreSQL)    │
-│ • Candidates    │
-│ • Jobs          │
-│ • Applications  │
-│ • Tests         │
-└─────────────────┘
+```text
+                         ┌────────────────────────┐
+                         │      Frontend (React)  │
+                         │────────────────────────│
+                         │ • Tailwind CSS         │
+                         │ • STOMP + SockJS       │
+                         │ • Axios, React Router  │
+                         └────────────┬───────────┘
+                                      │
+                        WebSocket + REST API Calls
+                                      │
+                         ┌────────────┴────────────┐
+                         │   Backend (Spring Boot) │
+                         │──────────────────────── │
+                         │ • Spring Security (JWT) │
+                         │ • WebSocket (STOMP)     │
+                         │ • Spring Data JPA       │
+                         │ • REST Controllers      │
+                         └────────────┬────────────┘
+                                      │
+                     ┌────────────────┴────────────────┐
+                     │                                 │
+          ┌──────────▼─────────┐             ┌──────────▼──────────┐
+          │  PostgreSQL DB     │             │   External APIs     │
+          │────────────────────│             │─────────────────────│
+          │ • Candidates       │             │ • OpenAI (AI Tests) │
+          │ • Jobs & Tests     │             │ • Judge0 (Code Eval)│
+          │ • Applications     │             │ • AWS / Google Drive│
+          └────────────────────┘             └─────────────────────┘
 
-┌─────────────────┐
-│ Real-Time       │
-│ Communication   │
-│ • WebSocket     │
-│ • Notifications │
-│ • Live Updates  │
-└─────────────────┘
+                         ┌─────────────────────────┐
+                         │  Real-Time Notifications│
+                         │─────────────────────────│
+                         │ • WebSocket Messages    │
+                         │ • Email Notifications   │
+                         └─────────────────────────┘
 
+```
 
 
 ### Data Flow
